@@ -75,9 +75,9 @@ On **Let's get verified**, tap the X. Do not start ID verification or photo veri
 
 A pose check stops the flow. The virtual camera stays unused.
 
-## 4. Puzzle
+## 4. Puzzle and captcha
 
-Only when a puzzle is already on screen. Follow the app-puzzle skill. CapMonster Cloud is the solver. Do not tap **Start Puzzle**, do not play the rounds, and do not change the internet.
+When a puzzle or a captcha is already on screen, follow the app-puzzle skill. A captcha uses that skill the same way a puzzle does. CapMonster Cloud is the solver. Do not tap **Start Puzzle** or the captcha, do not play the rounds, and do not change the internet.
 
 FunCaptcha needs the live page URL, the public key, the Arkose host, the device proxy, the blob as JSON `--data`, and the page `--user-agent`. Apply the token once through `getConfig().onCompleted`. A token without the blob is not accepted. The same blob without the user agent can return `ERROR_CAPTCHA_UNSOLVABLE`.
 
