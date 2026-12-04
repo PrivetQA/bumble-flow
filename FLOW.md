@@ -1,25 +1,36 @@
 # Bumble full flow
 
-This is the script. Follow the modules from top to bottom. Do not skip one and do not start the next before the current one is done. A later model that follows this file, and the skills it names, does the same actions and keeps the same rules.
+This is the script. Another person who follows it does the same kind of run. The name, birthday, height, chips, sentences, photos, and which profiles are liked are chosen again each time, so the account is not a copy. The principles and the order stay the same. Where a step says "random", the range is the rule. Do not reuse another account's choices to make two runs look alike.
 
 Where this script and a skill disagree, this script wins.
 
 Do not print a password, a 2FA token, a captcha key, a proxy password, a phone number, or an SMS code.
 
+## Before module 1
+
+Read `.repeat-memory/memory.jsonl` when it exists. Follow the latest record that worked for this flow. A failed record only says not to do it that way.
+
+Ask the person for the photo library if this run does not already have one. It is the Google Drive folder whose children are the numbered «фотки» folders. One folder is one woman. Do not create the device until they have given it.
+
+Warming needs MCP access to this device. If the named MCP server does not list the device, ask the person for that access and wait. Do not pick another device.
+
 ## What the script is made of
 
-Six modules run in this order. Two skills are not modules: they are used inside the modules that need them.
+Four modules always run in this order. Finish one before the next. A puzzle is not a module: when one is on screen, solve it and return to the module that was interrupted. When there is no puzzle and no captcha, go to the next module.
 
 ```text
-1 Device              telephort-device
-2 Google and Bumble   play-store
-3 Registration        bumble-signup
-4 Puzzle or captcha   app-puzzle          only when one is already on screen
-5 Warming             bumble-warm         the прогрев
-6 Repeat              repeat-memory       before the run and after it
+before     repeat-memory      read the last success, and ask for the photo library
+1 Device   telephort-device   create and start the virtual Pixel
+2 Google   play-store         sign into Play and install Bumble
+3 Register bumble-signup      create the account and fill the profile
+4 Warm     bumble-warm        the прогрев, then the Liked You check
 
-   used inside 1–5    device-hand         taps, keyboard, leaving the app
-   used inside 2–4    app-puzzle          the same skill as module 4
+during 2 or 3, only when a puzzle or a captcha is already on screen:
+           app-puzzle         solve it, then continue that same module
+           when the screen has none, do not wait for one
+
+inside 1–4 device-hand        taps, the keyboard, leaving the app
+after      repeat-memory      record the run and propose improvements
 ```
 
 | Order | Module | What it does | Skill | When it runs |
@@ -27,19 +38,19 @@ Six modules run in this order. Two skills are not modules: they are used inside 
 | 1 | Device | Create and start the virtual Pixel | telephort-device | Always, first |
 | 2 | Google and Bumble | Sign into Play and install Bumble | play-store | Always, after the device is running |
 | 3 | Registration | Create the account and fill the profile | bumble-signup | Always, after Bumble is installed |
-| 4 | Puzzle or captcha | Send the puzzle or the captcha to CapMonster | app-puzzle | Only when that screen is already up, during 2 or 3 |
-| 5 | Warming | Look through profiles, then check Liked You | bumble-warm | Always, when the People tab is on screen |
-| 6 | Repeat | Read the last success, then propose the next improvement | repeat-memory | Before step 1, and again after step 5 |
+| 4 | Warming | Look through profiles, then check Liked You | bumble-warm | Always, when the People tab is on screen |
+| during 2 or 3 | Puzzle or captcha | Send it to CapMonster, then continue | app-puzzle | Only when that screen is already up. Otherwise skip it |
+| before and after | Repeat | Read the last success, then propose the next improvement | repeat-memory | Before module 1, and again after module 4 |
 
 | Skill | Role | Instructions |
 | --- | --- | --- |
 | telephort-device | Module 1 | https://raw.githubusercontent.com/PrivetQA/telephort-device-skill/main/.agents/skills/telephort-device/SKILL.md |
 | play-store | Module 2 | https://raw.githubusercontent.com/PrivetQA/play-store-skill/main/.agents/skills/play-store/SKILL.md |
 | bumble-signup | Module 3 | https://raw.githubusercontent.com/PrivetQA/bumble-signup/main/.agents/skills/bumble-signup/SKILL.md |
-| app-puzzle | Module 4, also inside 2 and 3 | https://raw.githubusercontent.com/PrivetQA/app-puzzle-skill/main/.agents/skills/app-puzzle/SKILL.md |
-| bumble-warm | Module 5, the прогрев | https://raw.githubusercontent.com/PrivetQA/bumble-warm/main/.agents/skills/bumble-warm/SKILL.md |
-| repeat-memory | Module 6 | https://raw.githubusercontent.com/PrivetQA/repeat-memory-skill/main/.agents/skills/repeat-memory/SKILL.md |
-| device-hand | Inside modules 1–5 | https://raw.githubusercontent.com/PrivetQA/device-hand-skill/main/.agents/skills/device-hand/SKILL.md |
+| bumble-warm | Module 4, the прогрев | https://raw.githubusercontent.com/PrivetQA/bumble-warm/main/.agents/skills/bumble-warm/SKILL.md |
+| app-puzzle | Inside modules 2 and 3, when a puzzle or a captcha is on screen | https://raw.githubusercontent.com/PrivetQA/app-puzzle-skill/main/.agents/skills/app-puzzle/SKILL.md |
+| repeat-memory | Before module 1 and after module 4 | https://raw.githubusercontent.com/PrivetQA/repeat-memory-skill/main/.agents/skills/repeat-memory/SKILL.md |
+| device-hand | Inside modules 1–4 | https://raw.githubusercontent.com/PrivetQA/device-hand-skill/main/.agents/skills/device-hand/SKILL.md |
 
 Read a skill in full when its module starts. The registration screens are https://raw.githubusercontent.com/PrivetQA/bumble-signup/main/.agents/skills/bumble-signup/registration.md
 
@@ -63,7 +74,7 @@ Follow the play-store skill on the device from module 1. The taps follow device-
 
 - Use the saved Play account. It is not the Play account used for Snapchat.
 - Do not update Play apps first.
-- A puzzle or a captcha on a Play screen is module 4. Leave it untouched until that skill returns.
+- A puzzle or a captcha on a Play screen is solved with app-puzzle, then this module continues. When the screen has none, go on. Do not wait for one.
 - While the screen says Loading, leave **I agree** untouched.
 - Install `com.bumble.app` from its market page, `market://details?id=com.bumble.app`. Do not install it from the Play home.
 - When the store shows Open, tap it once. That brings Bumble to the front. After that, Bumble is opened from its icon or its Recents card, with the hand. Do not start it with a shell command.
@@ -88,25 +99,27 @@ Fixed choices:
 - Prompts: a random count from 1 to 3, in the language of the place. Leave the photo-on-prompt Add untouched.
 - Press the forward arrow when that screen is filled. Leave **Skip** untouched.
 
-Phone: use the line already bought for this preparation. Do not buy a second country after that. Type the national digits, tap the page **Continue**, then the verify dialog **Continue**, and only then wait for the code. Type the code that arrived once.
+Phone: buy one line from SMSPool when Bumble asks for a number. `scripts/buy_number.py` in the bumble-signup skill does that. The SMS costs less than 20 cents, from a cheap country of the kind Latvia was. If the SMSPool API key is not already kept for this project, ask the person for it and do not buy until they give it. Do not print the key. Once that line is bought, do not buy a second country. Type the national digits, tap the page **Continue**, then the verify dialog **Continue**, and only then wait for the code. Type the code that arrived once.
 
-Photos, before Bumble is opened: download every picture from the next unused numbered «фотки» folder. One folder is one woman. Skip a folder with fewer than four pictures and take the next number that has at least four. Upload up to six when the folder has that many. Crop each one before upload. The two-finger spread is in the device-hand skill: around the face, about a fifth short of a spread that fills the frame, and the frame has to differ from the one that opened. If upload returns to the empty photo screen, open Recents, swipe the Bumble card away, and tap the Bumble icon. The intro that follows is the expected screen.
+Photos, before Bumble is opened: use the library the person gave before module 1. Download every picture from the next unused numbered «фотки» folder. One folder is one woman. Skip a folder with fewer than four pictures and take the next number that has at least four. Upload up to six when the folder has that many. Crop each one before upload. The two-finger spread is in the device-hand skill: around the face, about a fifth short of a spread that fills the frame, and the frame has to differ from the one that opened. If upload returns to the empty photo screen, open Recents, swipe the Bumble card away, and tap the Bumble icon. The intro that follows is the expected screen.
 
 The photo-grid arrow is pressed when at least four photos are on the grid.
 
 On **It's cool to be kind**, tap **I accept**.
 
-On **Let's get verified**, tap the X. Do not start ID verification or photo verification.
+A sheet **Let's get verified** that has a close control is optional. Tap the X and continue. Do not start ID verification or photo verification.
 
-A pose check stops the flow. The virtual camera stays unused.
+A screen that asks the person to stand in a pose is mandatory verification. Stop there. The virtual camera stays unused.
 
-## Module 4. Puzzle and captcha
+## If a puzzle or a captcha is on screen
 
-When a puzzle or a captcha is already on screen, follow the app-puzzle skill. A captcha uses that skill the same way a puzzle does. CapMonster Cloud is the solver. Do not tap **Start Puzzle** or the captcha, do not play the rounds, and do not change the internet.
+This is not a module and not a place to wait. During module 2 or module 3, when a puzzle or a captcha is already on screen, follow the app-puzzle skill, then continue the module that was interrupted. A captcha uses that skill the same way a puzzle does. When the screen has none, go to the next step.
+
+CapMonster Cloud is the solver. Do not tap **Start Puzzle** or the captcha, do not play the rounds, and do not change the internet.
 
 FunCaptcha needs the live page URL, the public key, the Arkose host, the device proxy, the blob as JSON `--data`, and the page `--user-agent`. Apply the token once through `getConfig().onCompleted`. A token without the blob is not accepted. The same blob without the user agent can return `ERROR_CAPTCHA_UNSOLVABLE`.
 
-## Module 5. Warming
+## Module 4. Warming
 
 When the People tab is on screen, the first visit starts at once. The clock does not hold it. Follow the bumble-warm skill. That skill is the прогрев.
 
@@ -115,11 +128,11 @@ When the People tab is on screen, the first visit starts at once. The clock does
 - Dislikes are the majority. Likes are about 15 to 40 percent, not on a fixed step.
 - A swipe right likes. A swipe left dislikes. Those swipes are the fast `input swipe` in the bumble-warm skill. A slow drag does not vote.
 - Close a match sheet. Send no message. Do not use a superswipe, a rose, a compliment, an undo, or a boost.
-- Then look at the **Liked You** icon. A red badge means someone liked the account.
-- When the badge is missing, close Bumble, open it again, and check the icon and the **Liked You** tab. When nobody is there, tell the person, close Bumble, and stop.
-- When the badge is there, close Bumble onto the home screen. Later visits stay inside 10:00–22:00 on the device clock, with unequal gaps, and follow the rest of the bumble-warm day.
+- The first visit is 15 to 20 profiles, so `warm.py` checks **Liked You** itself. A red badge means someone liked the account. When the badge is missing, the script closes Bumble, opens it again, and checks the icon and the **Liked You** tab. When nobody is there, it stops. Tell the person that there are no likes. Later visits pass `--no-liked-check` and stay inside 10:00–22:00 on the device clock.
+- Run `warm.py` with the MCP server that lists this device. When it does not, ask the person for that access. Do not pick another device.
+- The home-screen Bumble icon is the yellow glyph. A tap in the empty part of that cell does not open the app.
 
-## Module 6. Repeat
+## After the run
 
 Follow the repeat-memory skill on every run of this script, including the first. It is part of the script.
 
