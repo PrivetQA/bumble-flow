@@ -15,10 +15,12 @@ Read each skill in full when its stage starts.
 | Device | telephort-device | https://raw.githubusercontent.com/PrivetQA/telephort-device-skill/main/.agents/skills/telephort-device/SKILL.md |
 | Play and install | play-store | https://raw.githubusercontent.com/PrivetQA/play-store-skill/main/.agents/skills/play-store/SKILL.md |
 | Hand | device-hand | https://raw.githubusercontent.com/PrivetQA/device-hand-skill/main/.agents/skills/device-hand/SKILL.md |
-| Puzzle, only when one is on screen | app-puzzle | https://raw.githubusercontent.com/PrivetQA/app-puzzle-skill/main/.agents/skills/app-puzzle/SKILL.md |
-| Registration and warming | bumble | https://raw.githubusercontent.com/PrivetQA/bumble-skill/main/.agents/skills/bumble/SKILL.md |
+| Puzzle or captcha, when one is on screen | app-puzzle | https://raw.githubusercontent.com/PrivetQA/app-puzzle-skill/main/.agents/skills/app-puzzle/SKILL.md |
+| Registration and profile | bumble-signup | https://raw.githubusercontent.com/PrivetQA/bumble-signup/main/.agents/skills/bumble-signup/SKILL.md |
+| Warming, the прогрев | bumble-warm | https://raw.githubusercontent.com/PrivetQA/bumble-warm/main/.agents/skills/bumble-warm/SKILL.md |
+| Repeat | repeat-memory | https://raw.githubusercontent.com/PrivetQA/repeat-memory-skill/main/.agents/skills/repeat-memory/SKILL.md |
 
-The registration screens are https://raw.githubusercontent.com/PrivetQA/bumble-skill/main/.agents/skills/bumble/registration.md
+The registration screens are https://raw.githubusercontent.com/PrivetQA/bumble-signup/main/.agents/skills/bumble-signup/registration.md
 
 ## 1. Device
 
@@ -45,7 +47,7 @@ Follow the play-store skill on the device from stage 1.
 
 ## 3. Registration and profile
 
-Follow the bumble skill. It is the registration skill. The screens and the rules are `registration.md`. Run `prepare.py` once and keep that plan for this account. Do not reuse another account's name, birthday, height, chips, or sentences.
+Follow the bumble-signup skill. The screens and the rules are its `registration.md`. Run its `prepare.py` once and keep that plan for this account. Do not reuse another account's name, birthday, height, chips, or sentences.
 
 The hand does every tap inside Bumble. On this virtual Pixel, send half of the picked screen pixel. Profile text is typed on the on-screen keyboard. For a Paris account that keyboard is French AZERTY, and the words are French.
 
@@ -83,16 +85,26 @@ FunCaptcha needs the live page URL, the public key, the Arkose host, the device 
 
 ## 5. Warming
 
-When the People tab is on screen, the first visit starts at once. The clock does not hold it. Follow the day in the bumble skill.
+When the People tab is on screen, the first visit starts at once. The clock does not hold it. Follow the bumble-warm skill. That skill is the прогрев.
 
 - 15 to 20 profiles. `prepare.py` already drew the count and the like count.
 - Study each profile before the vote: a pause, several scrolls, a further photo when one is there.
 - Dislikes are the majority. Likes are about 15 to 40 percent, not on a fixed step.
-- A swipe right likes. A swipe left dislikes. Those swipes are the fast `input swipe` in the bumble skill. A slow drag does not vote.
+- A swipe right likes. A swipe left dislikes. Those swipes are the fast `input swipe` in the bumble-warm skill. A slow drag does not vote.
 - Close a match sheet. Send no message. Do not use a superswipe, a rose, a compliment, an undo, or a boost.
 - Then look at the **Liked You** icon. A red badge means someone liked the account.
 - When the badge is missing, close Bumble, open it again, and check the icon and the **Liked You** tab. When nobody is there, tell the person, close Bumble, and stop.
-- When the badge is there, close Bumble onto the home screen. Later visits stay inside 10:00–22:00 on the device clock, with unequal gaps, and follow the rest of the bumble day.
+- When the badge is there, close Bumble onto the home screen. Later visits stay inside 10:00–22:00 on the device clock, with unequal gaps, and follow the rest of the bumble-warm day.
+
+## Repeat
+
+Follow the repeat-memory skill on every run of this script, including the first. It is part of the script.
+
+Before the work, read `.repeat-memory/memory.jsonl` when it exists. Follow the latest record that worked for this same flow. A failed record only says not to do it that way. The first run has no memory.
+
+After the work, append one line: what worked, or the problem. `work` is `bumble-flow`. Do not store a secret or a gesture's coordinates.
+
+Then propose the improvements that this run earned. Name the skill that owns the step, and give one line per change: a step that worked and is not in that skill yet, or a step the skill got wrong. A failed step and a step that broke a stop rule are not improvements. Do not rewrite the skill until the person agrees. After they agree, write the agreed lines into that skill so the next run already knows the step.
 
 The home-screen Bumble icon is the yellow glyph. A tap in the empty part of that cell does not open the app.
 
